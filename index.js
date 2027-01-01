@@ -24,7 +24,7 @@ export default {
         line = line.trim();
         if (!line || line.startsWith("#")) return line;
         const abs = line.startsWith("http") ? line : base + line;
-        return url.origin + "/seg?u=" + encodeURIComponent(abs);
+        return url.origin + "/seg/audio.ts?u=" + encodeURIComponent(abs);
       }).join("\n");
       return new Response(text, {
         headers: {
@@ -45,7 +45,7 @@ export default {
       return new Response(res.body, {
         status: res.status,
         headers: {
-          "Content-Type": "video/mp2t",
+          "Content-Type": "audio/mp2t",
           "Access-Control-Allow-Origin": "*",
           "Cache-Control": "no-cache"
         }
