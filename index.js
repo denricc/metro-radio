@@ -12,6 +12,7 @@ export default {
     const parts = url.pathname.split("/").filter(Boolean);
 
     // /metro/<station>.m3u8 -> 取得播放清單，改寫片段連結經中轉
+    if (parts[0] === "metro" && parts[1] && parts[1].endsWith("-master.m3u8")) { const key=parts[1].replace("-master.m3u8",""); return new Response("#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=100000,CODECS=\"mp4a.40.5\"\n/metro/"+key+".m3u8\n",{headers:{"Content-Type":"application/vnd.apple.mpegurl","Access-Control-Allow-Origin":"*"}}); }
     if (parts[0] === "metro" && parts[1] && parts[1].endsWith(".m3u8")) {
       const key = parts[1].replace(".m3u8", "");
       const upstream = STATIONS[key];
