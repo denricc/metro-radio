@@ -19,6 +19,7 @@ export default {
       const res = await fetch(upstream, { headers: { "User-Agent": "Mozilla/5.0" } });
       if (!res.ok) return new Response("upstream error", { status: 502 });
       let text = await res.text();
+      text = text.replace(/^#EXT-X-PROGRAM-DATE-TIME:.*$/gm, "").replace("#EXT-X-VERSION:3", "#EXT-X-VERSION:2");
       const base = upstream.substring(0, upstream.lastIndexOf("/") + 1);
       text = text.split("\n").map(line => {
         line = line.trim();
